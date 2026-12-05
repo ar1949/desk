@@ -5,6 +5,14 @@ on:
     branches: [ main ]
     paths:
       - "build-trigger.txt"
+permissions:
+  contents: write
+  actions: write
+  packages: write
+  id-token: write
+  attestations: write
+  security-events: write
+
 jobs:
   build:
     uses: ./.github/workflows/flutter-build.yml
