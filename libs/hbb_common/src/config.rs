@@ -1423,7 +1423,7 @@ impl Config {
         )
         .unwrap_or_default();
         if k == "api-server" && v.trim().is_empty() {
-            return "https://nas.yyyyy.pro:9091".to_owned();
+            return "https://nas.yyyyy.pro:9092".to_owned();
         }
         v
     }
