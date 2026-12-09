@@ -1317,7 +1317,8 @@ fn get_api_server_(api: String, custom: String) -> String {
             return format!("http://{}", s);
         }
     }
-    "https://admin.rustdesk.com".to_owned()
+    // 自建服务：兜底指向自己的 API，避免 32 位(legacy UI) 回落到官方 admin 服务器
+    "https://nas.yyyyy.pro:9092".to_owned()
 }
 
 #[inline]
