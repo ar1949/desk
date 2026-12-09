@@ -1382,6 +1382,16 @@ impl Config {
         let mut res = DEFAULT_SETTINGS.read().unwrap().clone();
         res.extend(CONFIG2.read().unwrap().options.clone());
         res.extend(OVERWRITE_SETTINGS.read().unwrap().clone());
+        // 自建服务：确保 OPTIONS 表里一定有 api-server，避免 legacy UI(32 位) 读不到而回落官方地址
+        if res
+            .get("api-server")
+            .map_or(true, |v| v.trim().is_empty())
+        {
+            res.insert(
+                "api-server".to_owned(),
+                "https://nas.yyyyy.pro:9092".to_owned(),
+            );
+        }
         res
     }
 
