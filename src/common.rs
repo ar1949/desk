@@ -1312,6 +1312,11 @@ fn get_api_server_(api: String, custom: String) -> String {
             } else {
                 s
             };
+            // 自建服务：原逻辑由 ID 服务器端口 -2 推出 21114，该端口未对外发布，
+            // legacy UI(32 位) 会连 http://host:21114 被拒。这里直接指向 9092 门户。
+            if crate::get_custom_rendezvous_server(String::new()) == "nas.yyyyy.pro" {
+                return "https://nas.yyyyy.pro:9092".to_owned();
+            }
             return format!("http://{}:{}", s, config::RENDEZVOUS_PORT - 2);
         } else {
             return format!("http://{}", s);
